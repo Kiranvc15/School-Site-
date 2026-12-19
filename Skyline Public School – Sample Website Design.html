@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline Public School – Sample Website Design</title>
+<meta name="claude:search" content="Sample school website design for a pitch: full-width campus hero, bold headline, programme tiles, principal message, teachers, facilities, testimonials, news, admission enquiry form and an AI chatbot demo. Indigo and amber palette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--indigo:#1c1b7d;--indigo2:#13125a;--peri:#6b7bd6;--mist:#e7ebfb;--amber:#f6b500;--ink:#14143c;--mute:#5b5f80;--white:#fff;
+--disp:"Anton","Impact","Arial Narrow",sans-serif;--sans:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:#fff;line-height:1.65;font-size:16px}
+a{color:inherit;text-decoration:none}
+img,svg{display:block}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.disp{font-family:var(--disp);font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+.btn{display:inline-block;border:0;cursor:pointer;font:700 15px/1 var(--sans);padding:16px 28px;background:var(--amber);color:var(--indigo2);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:#fff;border:2px solid #fff}
+.sc{width:100%;height:100%}
+
+/* pitch + topbar */
+.pitch{background:var(--amber);color:var(--indigo2);font:600 13px/1.4 var(--sans);text-align:center;padding:9px 14px}
+.top{background:#0c0c1f;color:#cfd2ee;font-size:13px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:38px}
+.soc{display:flex;gap:16px}.soc svg{width:15px;height:15px;fill:#fff}
+.top nav{display:flex;gap:22px}
+
+/* hero */
+.hero{position:relative;height:clamp(520px,62vw,680px);overflow:hidden;background:#7a3a2c}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,40,.55),rgba(10,10,40,.15) 45%,rgba(10,10,40,.55))}
+.hn{position:absolute;z-index:3;left:0;right:0;top:0}
+.hn .wrap{display:flex;justify-content:space-between;align-items:center;height:92px}
+.logo{display:flex;align-items:center;gap:12px;color:#fff}
+.logo svg{width:50px;height:50px}
+.logo b{font:400 20px/1.05 var(--disp);letter-spacing:.16em;text-transform:uppercase}
+.menu{display:flex;gap:30px;color:#fff;font:700 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.menu a{padding-bottom:6px;border-bottom:2px solid transparent}.menu a:hover{border-color:var(--amber)}
+.hc{position:absolute;z-index:2;left:0;right:0;top:46%;transform:translateY(-50%);text-align:center;color:#fff;padding:0 20px}
+.hc h1{font:400 clamp(52px,10.5vw,128px)/.95 var(--disp);text-transform:uppercase;margin:0;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.tag{display:inline-block;background:var(--indigo);color:#fff;font:500 clamp(14px,2.2vw,24px)/1 var(--sans);letter-spacing:.2em;padding:13px 22px;margin-top:26px}
+@media(max-width:860px){.menu{display:none}}
+
+/* tiles overlapping hero */
+.tiles{position:relative;z-index:4;margin-top:-92px;display:grid;grid-template-columns:repeat(3,1fr);max-width:960px;margin-inline:auto;box-shadow:0 20px 50px rgba(19,18,90,.25)}
+.tile{background:var(--indigo)}
+.tile .im{aspect-ratio:3/2;overflow:hidden}
+.tile p{margin:0;color:#fff;text-align:center;font:500 18px/1 var(--sans);padding:22px 10px}
+.tile:nth-child(2){background:#5568c9}.tile:nth-child(3){background:#3d4fa8}
+@media(max-width:700px){.tiles{grid-template-columns:1fr;margin-inline:16px;margin-top:-50px}}
+
+/* intro */
+.intro{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;padding:96px 0 90px;align-items:center}
+.pt{display:grid;grid-template-columns:78px 1fr;gap:22px;margin-bottom:34px}
+.ring{width:78px;height:78px;border:2px solid var(--indigo);border-radius:50%;display:grid;place-items:center}
+.ring svg{width:38px;height:38px;stroke:var(--indigo);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.pt h3{margin:4px 0 6px;font:700 19px var(--sans)}
+.pt p{margin:0;color:var(--mute)}
+.welcome{background:var(--indigo);color:#fff;padding:48px 44px}
+.welcome h3{margin:0 0 16px;font:700 24px var(--sans)}
+.welcome p{margin:0 0 22px;color:#d6daf7}
+.welcome a{font:700 13px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+@media(max-width:860px){.intro{grid-template-columns:1fr;gap:34px;padding:64px 0}.welcome{padding:34px 26px}}
+
+/* section heads */
+.sh{text-align:center;margin-bottom:44px}
+.sh h2{font:400 clamp(34px,5vw,52px)/1 var(--disp);text-transform:uppercase;margin:0 0 10px;color:var(--indigo)}
+.sh p{margin:0 auto;max-width:34em;color:var(--mute)}
+
+/* courses */
+.courses{background:var(--mist);padding:90px 0}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cc{background:#fff;box-shadow:0 8px 28px rgba(19,18,90,.08)}
+.cc .im{aspect-ratio:3/2;overflow:hidden}
+.cc div.tx{padding:20px 20px 24px}
+.cc h3{margin:0 0 6px;font:700 18px var(--sans);color:var(--indigo)}
+.cc p{margin:0 0 12px;font-size:14.5px;color:var(--mute)}
+.cc span{font:600 13px var(--sans);color:var(--indigo2);background:var(--amber);padding:4px 10px}
+@media(max-width:960px){.cg{grid-template-columns:1fr 1fr}}@media(max-width:520px){.cg{grid-template-columns:1fr}}
+
+/* principal */
+.pr{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:center;padding:96px 0;position:relative}
+.pr .pic{position:relative;max-width:380px;aspect-ratio:4/5;background:var(--mist)}
+.pr .pic::before{content:"";position:absolute;left:-26px;bottom:-26px;width:70%;height:70%;background:radial-gradient(var(--peri) 2.5px,transparent 3px) 0 0/16px 16px;z-index:0}
+.pr .pic svg{position:relative;z-index:1}
+.pr blockquote{margin:0;font:600 clamp(21px,2.6vw,29px)/1.45 var(--sans);color:var(--indigo)}
+.pr cite{display:block;margin-top:22px;font-style:normal;color:var(--mute)}
+.pr cite b{display:block;color:var(--ink);font-size:17px}
+.pr .sg{font:italic 400 34px "Brush Script MT","Segoe Script",cursive;color:var(--indigo);margin-top:8px}
+@media(max-width:860px){.pr{grid-template-columns:1fr;gap:44px;padding:64px 0}}
+
+/* teachers */
+.team{background:var(--indigo2);color:#fff;padding:90px 0}
+.team .sh h2{color:#fff}.team .sh p{color:#b9bff0}
+.tg{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.tm .im{aspect-ratio:3/4;overflow:hidden}
+.tm b{display:block;margin-top:12px;font:700 16px var(--sans)}
+.tm small{color:#b9bff0;font-size:13.5px}
+@media(max-width:860px){.tg{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.tg{grid-template-columns:1fr 1fr}}
+
+/* facilities */
+.fac{padding:90px 0}
+.fm{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:230px 230px;gap:14px;position:relative}
+.fm .a{grid-row:span 2}
+.fm>div{overflow:hidden;position:relative}
+.fl{position:absolute;left:0;bottom:0;background:var(--amber);color:var(--indigo2);padding:14px 18px;max-width:78%;z-index:2}
+.fl b{display:block;font:700 16px var(--sans)}.fl span{font-size:13.5px;line-height:1.4;display:block}
+@media(max-width:760px){.fm{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:190px}.fm .a{grid-row:auto;grid-column:span 2}}
+
+/* testimonials */
+.tes{background:var(--mist);padding:90px 0}
+.tt{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.q{background:#fff;padding:32px 28px;border-top:5px solid var(--amber)}
+.q p{margin:0 0 22px;font-size:16px}
+.q .w{display:flex;gap:12px;align-items:center}
+.q .w .av{width:46px;height:46px;border-radius:50%;overflow:hidden;flex:none}
+.q b{display:block;font-size:15px}.q small{color:var(--mute)}
+@media(max-width:860px){.tt{grid-template-columns:1fr}}
+
+/* news */
+.news{padding:90px 0}
+.ng{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.nw .im{aspect-ratio:16/10;overflow:hidden;position:relative}
+.nw .dt{position:absolute;left:0;top:0;background:var(--indigo);color:#fff;text-align:center;padding:8px 14px;font:400 26px/1 var(--disp)}
+.nw .dt small{display:block;font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.nw h3{margin:16px 0 6px;font:700 19px/1.3 var(--sans);color:var(--indigo)}
+.nw p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:860px){.ng{grid-template-columns:1fr}}
+
+/* admission */
+.adm{background:linear-gradient(120deg,var(--indigo2),var(--indigo));color:#fff;padding:90px 0}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.adm h2{font:400 clamp(38px,5.4vw,64px)/1 var(--disp);text-transform:uppercase;margin:0 0 18px}
+.adm p{color:#cfd3f7;max-width:30em}
+.adm ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.adm li{padding-left:30px;position:relative}
+.adm li::before{content:"";position:absolute;left:0;top:7px;width:16px;height:9px;border-left:3px solid var(--amber);border-bottom:3px solid var(--amber);transform:rotate(-45deg)}
+form{background:#fff;color:var(--ink);padding:34px;display:grid;gap:16px}
+form h3{margin:0;font:700 22px var(--sans);color:var(--indigo)}
+label{display:grid;gap:6px;font:600 13.5px var(--sans);color:var(--indigo)}
+input,select{font:400 16px var(--sans);padding:13px 14px;border:1.5px solid #c9cdea;background:#f7f8fe;border-radius:0;color:var(--ink)}
+input:focus,select:focus{outline:3px solid var(--amber);outline-offset:0;border-color:var(--indigo)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{display:none;background:#e7f4ea;border-left:4px solid #2e7d46;padding:12px 14px;font-size:14.5px;color:#14391f}
+form .btn{background:var(--indigo);color:#fff}
+@media(max-width:860px){.ag{grid-template-columns:1fr;gap:36px}.two{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:#0c0c1f;color:#b6b9d8;padding:60px 0 30px;font-size:15px}
+.fg{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px}
+footer h4{margin:0 0 10px;color:#fff;font:700 16px var(--sans)}
+.end{margin-top:40px;padding-top:20px;border-top:1px solid #26264d;font-size:14px;color:#9fa3c9}
+.end b{color:var(--amber)}
+@media(max-width:760px){.fg{grid-template-columns:1fr}}
+
+/* chat */
+.cb{position:fixed;right:18px;bottom:18px;z-index:50;background:#25d366;color:#06361a;border:0;border-radius:40px;padding:14px 22px;font:700 15px var(--sans);box-shadow:0 8px 24px rgba(0,0,0,.3);cursor:pointer;display:flex;gap:9px;align-items:center}
+.cb svg{width:20px;height:20px;fill:#06361a}
+.chat{position:fixed;right:18px;bottom:80px;z-index:50;width:min(360px,calc(100vw - 36px));background:#fff;box-shadow:0 18px 50px rgba(0,0,0,.35);display:none;border-radius:6px;overflow:hidden}
+.chat.open{display:block}
+.chat header{background:var(--indigo);color:#fff;padding:14px 16px;font:700 15px var(--sans)}
+.chat header small{display:block;font-weight:400;color:#b9bff0;font-size:12px}
+.msgs{height:260px;overflow:auto;padding:14px;background:#eef0fb;display:flex;flex-direction:column;gap:9px;font-size:14.5px;line-height:1.45}
+.m{max-width:86%;padding:9px 12px;background:#fff;border-radius:2px 12px 12px 12px}
+.m.u{align-self:flex-end;background:#d8f5de;border-radius:12px 2px 12px 12px}
+.opts{display:flex;flex-wrap:wrap;gap:7px;padding:11px;border-top:1px solid #dfe2f6}
+.opts button{border:1.5px solid var(--indigo);background:#fff;color:var(--indigo);padding:7px 12px;font:600 13px var(--sans);cursor:pointer;border-radius:20px}
+.opts button:hover{background:var(--indigo);color:#fff}
+.demo{font-size:12px;color:var(--mute);padding:8px 12px;background:#f7f8fe}
+</style>
+</head>
+<body>
+
+<div class="pitch">Sample design by Kiran Choudhari, Freelance Web &amp; Graphic Designer. Your school's name, logo and real photographs replace the placeholders. Call or WhatsApp 7411971510</div>
+<div class="top"><div class="wrap">
+  <div class="soc" aria-label="Social media">
+    <svg viewBox="0 0 24 24"><path d="M13 22v-8h3l.5-3.5H13V8.3c0-1 .4-1.8 1.8-1.8H17V3.3C16.600 3.200 15.400 3 14 3c-3 0-4.800 1.800-4.800 5v2.500H6V14h3.200v8z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M12 7.500a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zm0 7.400a2.900 2.900 0 1 1 0-5.800 2.900 2.900 0 0 1 0 5.800zM17 5.600a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 1.800A3.200 3.200 0 0 0 3.800 7v10A3.200 3.200 0 0 0 7 20.200h10a3.200 3.200 0 0 0 3.200-3.200V7A3.200 3.200 0 0 0 17 3.800z"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg>
+  </div>
+  <nav><a href="#news">Alumni</a><a href="#contact">Contact</a></nav>
+</div></div>
+
+<header class="hero">
+  <svg id="bld" viewBox="0 0 1400 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a brick school building with white columns"></svg>
+  <div class="hn"><div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3l24 8v20c0 15-10 25-24 30C18 56 8 46 8 31V11z" fill="none" stroke="#fff" stroke-width="3"/><path d="M32 17l12 6-12 6-12-6z" fill="#f6b500"/><path d="M22 29v8c0 3 4 6 10 6s10-3 10-6v-8l-10 5z" fill="#fff"/></svg><b>Skyline<br>Public<br>School</b></a>
+    <nav class="menu" aria-label="Main"><a href="#courses">Academics</a><a href="#admission">Admissions</a><a href="#about">About us</a><a href="#contact">Contact</a></nav>
+  </div></div>
+  <div class="hc">
+    <h1>Where bright<br>futures begin</h1>
+    <span class="tag">Education redefined for success</span>
+  </div>
+</header>
+
+<div class="tiles">
+  <div class="tile"><div class="im" data-scene="group1"></div><p>Career-oriented curriculum</p></div>
+  <div class="tile"><div class="im" data-scene="laptop"></div><p>Skills for life and work</p></div>
+  <div class="tile"><div class="im" data-scene="grad"></div><p>Caring, supportive campus</p></div>
+</div>
+
+<div class="wrap intro" id="about">
+  <div>
+    <div class="pt"><div class="ring"><svg viewBox="0 0 40 40"><path d="M8 21l8 8 16-18"/></svg></div><div><h3>Featured programmes</h3><p>Strong academics from Class 1 to Class 10 and a Pre-University college in Science and Commerce, with coding, music, sports and public speaking built into the timetable.</p></div></div>
+    <div class="pt"><div class="ring"><svg viewBox="0 0 40 40"><path d="M8 21l8 8 16-18"/></svg></div><div><h3>Upcoming events</h3><p>Open house, science exhibition and parent meetings are listed on the notice board, and every parent gets a WhatsApp reminder before each one.</p></div></div>
+  </div>
+  <div class="welcome">
+    <h3>Welcome</h3>
+    <p>Welcome to Skyline Public School, where good teaching meets a caring campus. Small classes mean every teacher knows every child by name, and every parent knows exactly how their child is doing.</p>
+    <p>Visit us, sit in a class and meet our teachers before you decide.</p>
+    <a href="#admission">Plan a campus visit</a>
+  </div>
+</div>
+
+<section class="courses" id="courses"><div class="wrap">
+  <div class="sh"><h2>Our courses</h2><p>Sample details. Your school's real programmes, fees and timings go here.</p></div>
+  <div class="cg">
+    <div class="cc"><div class="im" data-scene="kids"></div><div class="tx"><h3>Primary, Classes 1 to 5</h3><p>Reading, number sense and activity-based learning.</p><span>8:30 am to 2:30 pm</span></div></div>
+    <div class="cc"><div class="im" data-scene="lab"></div><div class="tx"><h3>High school, Classes 6 to 10</h3><p>Science labs, weekly tests and board exam coaching.</p><span>8:30 am to 3:30 pm</span></div></div>
+    <div class="cc"><div class="im" data-scene="comp"></div><div class="tx"><h3>PUC Science</h3><p>PCMB and PCMC with NEET and CET foundation.</p><span>9 am to 4 pm</span></div></div>
+    <div class="cc"><div class="im" data-scene="books"></div><div class="tx"><h3>PUC Commerce</h3><p>Accountancy, Economics and Business Studies with computer lab.</p><span>9 am to 3 pm</span></div></div>
+  </div>
+</div></section>
+
+<div class="wrap pr">
+  <div class="pic" data-scene="principal"></div>
+  <div>
+    <blockquote>"At our school, we aim to give every child the skills, confidence and values they need to succeed, in the classroom and well beyond it."</blockquote>
+    <cite><span class="sg">Principal</span><b>Dr. Ramesh Kulkarni</b>Principal (sample name)</cite>
+  </div>
+</div>
+
+<section class="team"><div class="wrap">
+  <div class="sh"><h2>Meet our team of dedicated educators</h2><p>Sample names. Photographs of your own teachers replace these.</p></div>
+  <div class="tg" id="tg"></div>
+</div></section>
+
+<section class="fac"><div class="wrap">
+  <div class="sh"><h2>Our facilities</h2><p>Spaces built for learning, play and practice.</p></div>
+  <div class="fm">
+    <div class="a" data-scene="library"><div class="fl"><b>Library and reading hall</b><span>12,000 books, quiet study seating and a children's corner.</span></div></div>
+    <div data-scene="lab"></div>
+    <div data-scene="comp"></div>
+    <div data-scene="field"></div>
+    <div data-scene="group2"></div>
+  </div>
+</div></section>
+
+<section class="tes"><div class="wrap">
+  <div class="sh"><h2>What our parents say</h2><p>Sample reviews. Your real parent and student feedback goes here.</p></div>
+  <div class="tt" id="tt"></div>
+</div></section>
+
+<section class="news" id="news"><div class="wrap">
+  <div class="sh"><h2>News and events</h2></div>
+  <div class="ng">
+    <article class="nw"><div class="im" data-scene="sci"><div class="dt">12<small>Jan</small></div></div><h3>Parent and teacher meeting, Classes 6 to 10</h3><p>10 am to 1 pm in the main hall. Report cards handed over in person.</p></article>
+    <article class="nw"><div class="im" data-scene="field"><div class="dt">26<small>Jan</small></div></div><h3>Republic Day programme and sports meet</h3><p>Flag hoisting at 8 am followed by races, drill and cultural events.</p></article>
+    <article class="nw"><div class="im" data-scene="group2"><div class="dt">15<small>Feb</small></div></div><h3>Last date for 2027–28 admission forms</h3><p>Forms are available at the office and can be requested online.</p></article>
+  </div>
+</div></section>
+
+<section class="adm" id="admission"><div class="wrap ag">
+  <div>
+    <h2>Admissions open for 2027–28</h2>
+    <p>Send an enquiry and the office will call you within one working day with fees, forms and a campus visit time.</p>
+    <ul><li>Fee structure and instalment options</li><li>Documents to bring</li><li>Bus routes and school timings</li></ul>
+  </div>
+  <form id="f">
+    <h3>Request a call from the school office</h3>
+    <div class="two"><label>Child's name<input required></label><label>Class applying for<select><option>Class 1</option><option>Classes 2 to 5</option><option>Classes 6 to 10</option><option>1st PUC Science</option><option>1st PUC Commerce</option></select></label></div>
+    <label>Parent's mobile number<input required inputmode="tel" placeholder="10 digits"></label>
+    <button class="btn" type="submit">Send enquiry</button>
+    <div class="ok" id="ok" role="status">Enquiry sent. On the live website this reaches the school office by WhatsApp and email.</div>
+  </form>
+</div></section>
+
+<footer id="contact"><div class="wrap">
+  <div class="fg">
+    <div><h4>Skyline Public School</h4>Main Road, Your Town<br>Taluk, District, Karnataka 586 000<br>(sample address)</div>
+    <div><h4>Office</h4>Phone: 00000 00000<br>Email: office@yourschool.example<br>Monday to Saturday, 9 am to 4 pm</div>
+    <div><h4>Find us</h4>Two minutes from the bus stand.<br>School buses cover 14 routes.</div>
+  </div>
+  <div class="end">This is a sample website design with placeholder content, made to show what your school's website could look like. For one built with your own logo, photographs and details, call or WhatsApp <b>Kiran Choudhari on 7411971510</b> or visit www.kiranchoudhari.com</div>
+</div></footer>
+
+<button class="cb" id="cb" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.400A10 10 0 1 0 12 2zm5.200 14.200c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7-2.800-1.100-4.600-3.900-4.700-4.100-.1-.2-1.100-1.500-1.100-2.800s.7-2 1-2.200c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600-.4.400c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.200 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg>Ask on WhatsApp</button>
+<div class="chat" id="chat" role="dialog" aria-label="Chatbot demo">
+  <header>School assistant<small>AI chatbot demo. Replies instantly, day and night.</small></header>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <div class="opts" id="opts"></div>
+  <div class="demo">This is the AI chatbot we can set up on your school's WhatsApp.</div>
+</div>
+
+<script>
+/* ---------- illustration helpers ---------- */
+function person(cx,base,s,skin,hair,shirt,long,glass){
+  var hx=cx,hy=base-84*s,r=17*s,o='';
+  if(long)o+='<rect x="'+(hx-r-3*s)+'" y="'+(hy-r)+'" width="'+(2*r+6*s)+'" height="'+(44*s)+'" rx="'+(10*s)+'" fill="'+hair+'"/>';
+  o+='<path d="M'+(cx-32*s)+','+base+' v'+(-30*s)+' a'+(32*s)+','+(26*s)+' 0 0 1 '+(64*s)+',0 v'+(30*s)+'z" fill="'+shirt+'"/>';
+  o+='<rect x="'+(cx-6*s)+'" y="'+(hy+r-4*s)+'" width="'+(12*s)+'" height="'+(14*s)+'" fill="'+skin+'"/>';
+  o+='<circle cx="'+hx+'" cy="'+hy+'" r="'+r+'" fill="'+skin+'"/>';
+  o+='<path d="M'+(hx-r-1*s)+','+(hy+1*s)+' a'+(r+1*s)+','+(r+2*s)+' 0 0 1 '+(2*r+2*s)+',0 q'+(-r*0.5)+','+(-9*s)+' '+(-r*1.1)+','+(-5*s)+' q'+(-r*0.5)+','+(3*s)+' '+(-r*0.9)+','+(5*s)+'z" fill="'+hair+'"/>';
+  o+='<circle cx="'+(hx-6*s)+'" cy="'+(hy+3*s)+'" r="'+(1.8*s)+'" fill="#1b1b2f"/><circle cx="'+(hx+6*s)+'" cy="'+(hy+3*s)+'" r="'+(1.8*s)+'" fill="#1b1b2f"/>';
+  o+='<path d="M'+(hx-5*s)+','+(hy+9*s)+' q'+(5*s)+','+(5*s)+' '+(10*s)+',0" stroke="#7a2f2f" stroke-width="'+(1.8*s)+'" fill="none" stroke-linecap="round"/>';
+  if(glass)o+='<g fill="none" stroke="#1b1b2f" stroke-width="'+(1.6*s)+'"><circle cx="'+(hx-6*s)+'" cy="'+(hy+3*s)+'" r="'+(5*s)+'"/><circle cx="'+(hx+6*s)+'" cy="'+(hy+3*s)+'" r="'+(5*s)+'"/><path d="M'+(hx-1*s)+','+(hy+3*s)+'h'+(2*s)+'"/></g>';
+  return o;
+}
+var SK=['#f1c7a0','#d9a073','#b9784b','#8d5a3a'],HR=['#1d1411','#2b1b14','#3b2416','#111'];
+function svg(inner,bg,vb){return '<svg class="sc" viewBox="'+(vb||'0 0 300 200')+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="200" fill="'+bg+'"/>'+inner+'</svg>'}
+function win(x,y,w,h,c){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'}
+var SC={
+ group1:function(){return svg('<rect y="140" width="300" height="60" fill="#c9d3f5"/>'+person(70,200,1.15,SK[0],HR[0],'#3d8f6a',1)+person(130,200,1.2,SK[1],HR[1],'#e8574a')+person(190,200,1.15,SK[2],HR[2],'#f6b500',1)+person(245,200,1.1,SK[0],HR[3],'#6b7bd6',0,1),'#a9b7ee')},
+ group2:function(){return svg('<rect y="150" width="300" height="50" fill="#8fb88a"/>'+person(60,200,1.1,SK[1],HR[0],'#1c1b7d')+person(115,200,1.2,SK[0],HR[2],'#f6b500',1)+person(175,200,1.15,SK[3],HR[1],'#e8574a')+person(235,200,1.1,SK[2],HR[3],'#fff',1),'#bfe0f5')},
+ grad:function(){var o='<rect y="150" width="300" height="50" fill="#7fa56f"/>';[70,150,230].forEach(function(x,i){o+=person(x,200,1.2,SK[i],HR[i],'#14143c',i==1)+'<path d="M'+(x-26)+','+(200-100*1.2+4)+' l26,-12 l26,12 l-26,12z" fill="#14143c"/><rect x="'+(x-15)+'" y="'+(200-100*1.2+4)+'" width="30" height="8" fill="#14143c"/><path d="M'+(x+26)+','+(200-100*1.2+4)+' v16" stroke="#f6b500" stroke-width="2"/>'});return svg(o,'#cfe3f7')},
+ laptop:function(){return svg('<rect y="140" width="300" height="60" fill="#b78a5e"/>'+person(95,170,1.1,SK[0],HR[0],'#6b7bd6',1)+person(190,170,1.15,SK[2],HR[2],'#f6b500',1)+'<path d="M105 150h105l12 18H93z" fill="#d7dbe8"/><rect x="118" y="108" width="80" height="44" rx="3" fill="#2b2f55"/><rect x="124" y="114" width="68" height="32" fill="#8ea0f0"/>','#e3d6c4')},
+ kids:function(){return svg('<rect y="150" width="300" height="50" fill="#f3c16b"/>'+person(70,200,1,SK[1],HR[0],'#e8574a',1)+person(130,200,.9,SK[0],HR[1],'#1c1b7d')+person(190,200,1,SK[2],HR[2],'#3d8f6a')+person(245,200,.9,SK[3],HR[3],'#f6b500',1)+'<circle cx="40" cy="40" r="22" fill="#fff6c9"/>','#9fd0f2')},
+ lab:function(){return svg('<rect y="140" width="300" height="60" fill="#5b5f9a"/><rect x="0" y="136" width="300" height="8" fill="#3d4079"/>'+person(80,200,1.1,SK[0],HR[0],'#fff',1,1)+'<g><path d="M150 136v-34h14v34l12 -0 -6 -18v-16h-26v16l-6 18z" fill="#6b7bd6" opacity=".8"/><path d="M200 136v-40h12v40" fill="none"/><path d="M196 136l8-44 8 44z" fill="#f6b500" opacity=".85"/><path d="M236 136v-48h14v48z" fill="#7ad0a4" opacity=".85"/><circle cx="243" cy="82" r="10" fill="#7ad0a4" opacity=".85"/></g>','#dfe4fb')},
+ comp:function(){var o='<rect y="150" width="300" height="50" fill="#33376e"/>';[22,112,202].forEach(function(x,i){o+='<rect x="'+x+'" y="62" width="76" height="52" rx="3" fill="#14143c"/><rect x="'+(x+5)+'" y="67" width="66" height="42" fill="'+['#6b7bd6','#f6b500','#7ad0a4'][i]+'"/><rect x="'+(x+32)+'" y="114" width="12" height="16" fill="#14143c"/><rect x="'+(x+18)+'" y="130" width="40" height="5" fill="#14143c"/>';o+='<rect x="'+(x+8)+'" y="74" width="30" height="4" fill="#fff" opacity=".8"/><rect x="'+(x+8)+'" y="84" width="48" height="4" fill="#fff" opacity=".6"/><rect x="'+(x+8)+'" y="94" width="22" height="4" fill="#fff" opacity=".6"/>'});return svg(o,'#c9d2f7')},
+ books:function(){var o='<rect y="150" width="300" height="50" fill="#8a5a3a"/>',cs=['#e8574a','#f6b500','#1c1b7d','#3d8f6a','#6b7bd6','#fff'];for(var r=0;r<3;r++){o+='<rect x="0" y="'+(52+r*38)+'" width="300" height="5" fill="#5a3a22"/>';var x=8;for(var i=0;i<16;i++){var w=10+((i*7+r*5)%9),h=24+((i*11+r*3)%10);o+='<rect x="'+x+'" y="'+(52+r*38-h)+'" width="'+w+'" height="'+h+'" fill="'+cs[(i+r*2)%6]+'"/>';x+=w+3}}return svg(o,'#d8bd9a')},
+ library:function(){var o='<rect y="150" width="300" height="50" fill="#7a4e30"/>',cs=['#e8574a','#f6b500','#1c1b7d','#3d8f6a','#6b7bd6','#e9e4d3'];for(var r=0;r<4;r++){o+='<rect x="0" y="'+(36+r*32)+'" width="300" height="5" fill="#4a2f1b"/>';var x=6;for(var i=0;i<17;i++){var w=9+((i*7+r*5)%9),h=20+((i*11+r*3)%9);o+='<rect x="'+x+'" y="'+(36+r*32-h)+'" width="'+w+'" height="'+h+'" fill="'+cs[(i+r*3)%6]+'"/>';x+=w+3}}o+=person(120,205,1.3,SK[1],HR[1],'#1c1b7d',1)+'<rect x="180" y="150" width="120" height="10" fill="#4a2f1b"/><rect x="230" y="160" width="8" height="40" fill="#4a2f1b"/>';return svg(o,'#c6a47d','0 0 300 200')},
+ field:function(){return svg('<circle cx="250" cy="34" r="20" fill="#fff2a8"/><rect y="110" width="300" height="90" fill="#5fae5a"/><path d="M0 150h300M0 180h300" stroke="#79c274" stroke-width="3"/><path d="M40 110v-44h56v44M40 66h56" fill="none" stroke="#fff" stroke-width="4"/><circle cx="180" cy="160" r="11" fill="#fff"/><path d="M180 149l6 6-2 8h-8l-2-8z" fill="#14143c"/>','#8fd0f4')},
+ sci:function(){return svg('<rect y="140" width="300" height="60" fill="#33376e"/>'+person(110,200,1.2,SK[2],HR[0],'#fff',0,1)+person(200,200,1.15,SK[0],HR[1],'#f6b500',1)+'<path d="M240 140l8-40 8 40z" fill="#7ad0a4"/>','#b6c1f2')},
+ principal:function(){return svg('<rect y="150" width="300" height="60" fill="#14143c" opacity=".1"/>'+person(150,250,2.6,SK[1],'#d9d9df','#14143c',0,1)+'<path d="M137 200l13 24 13-24z" fill="#fff"/><path d="M146 206h8v26h-8z" fill="#f6b500"/>','#cfd6f7','0 0 300 250').replace('preserveAspectRatio="xMidYMid slice"','preserveAspectRatio="xMidYMax slice"')}
+};
+document.querySelectorAll('[data-scene]').forEach(function(el){var k=el.getAttribute('data-scene');el.insertAdjacentHTML('afterbegin',SC[k]());el.firstChild.style.position='absolute';el.firstChild.style.inset='0';if(getComputedStyle(el).position==='static')el.style.position='relative'});
+
+/* hero building */
+(function(){
+ var o='<defs><pattern id="br" width="48" height="22" patternUnits="userSpaceOnUse"><rect width="48" height="22" fill="#9b4a36"/><rect x="1" y="1" width="22" height="9" fill="#a95540"/><rect x="25" y="1" width="22" height="9" fill="#93432f"/><rect x="-11" y="12" width="22" height="9" fill="#98482f"/><rect x="13" y="12" width="22" height="9" fill="#a85641"/><rect x="37" y="12" width="22" height="9" fill="#9b4a36"/></pattern><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9bb7e8"/><stop offset="1" stop-color="#dfe8fa"/></linearGradient></defs>';
+ o+='<rect width="1400" height="700" fill="url(#sky)"/><rect x="0" y="0" width="1400" height="700" fill="url(#br)"/>';
+ // windows
+ function w(x,y){return '<rect x="'+x+'" y="'+y+'" width="116" height="170" fill="#e8dfc9"/><rect x="'+(x+8)+'" y="'+(y+8)+'" width="100" height="154" fill="#27324f"/><path d="M'+(x+58)+','+(y+8)+'v154M'+(x+8)+','+(y+46)+'h100M'+(x+8)+','+(y+85)+'h100M'+(x+8)+','+(y+124)+'h100" stroke="#e8dfc9" stroke-width="5"/><rect x="'+(x+8)+'" y="'+(y+8)+'" width="50" height="38" fill="#5b79b0" opacity=".55"/><rect x="'+(x-8)+'" y="'+(y+170)+'" width="132" height="12" fill="#d9cfb6"/>'}
+ [30,190,350,830,990,1150,1260].forEach(function(x){[70,330].forEach(function(y){if(x<1290||y==70)o+=w(x,y)})});
+ // portico
+ o+='<rect x="520" y="40" width="360" height="40" fill="#e6dcc3"/><path d="M500 40h400l-200-40z" fill="#efe6cf"/><rect x="500" y="40" width="400" height="14" fill="#d3c8ac"/>';
+ o+='<rect x="540" y="80" width="320" height="470" fill="#7a3a2c"/>';
+ o+='<rect x="560" y="120" width="280" height="110" fill="#2a3556"/><path d="M700 120v110M560 175h280" stroke="#e8dfc9" stroke-width="6"/>';
+ [530,610,780,850].forEach(function(x){o+='<rect x="'+x+'" y="80" width="26" height="470" fill="#efe6cf"/><rect x="'+(x-8)+'" y="80" width="42" height="18" fill="#d9cfb6"/><rect x="'+(x-8)+'" y="540" width="42" height="14" fill="#d9cfb6"/><path d="M'+(x+7)+',100v440M'+(x+13)+',100v440M'+(x+19)+',100v440" stroke="#d3c8ac" stroke-width="2"/>'});
+ o+='<rect x="650" y="300" width="100" height="250" fill="#4a2417"/><path d="M700 300v250" stroke="#2a130b" stroke-width="3"/><rect x="640" y="288" width="120" height="14" fill="#efe6cf"/><circle cx="700" cy="262" r="12" fill="#ffd96a" opacity=".9"/>';
+ o+='<rect x="480" y="550" width="440" height="18" fill="#d9cfb6"/><rect x="460" y="568" width="480" height="16" fill="#cdc3a8"/><rect x="440" y="584" width="520" height="16" fill="#c2b99d"/>';
+ o+='<rect y="600" width="1400" height="100" fill="#6c7a52"/><path d="M0 640h1400" stroke="#5d6a45" stroke-width="3"/>';
+ // trees
+ function tr(x,y,s){return '<g transform="translate('+x+','+y+') scale('+s+')"><rect x="-8" y="0" width="16" height="200" fill="#4b3322"/><circle cx="0" cy="-20" r="90" fill="#3c6b3a"/><circle cx="-70" cy="30" r="64" fill="#468044"/><circle cx="72" cy="20" r="70" fill="#35602f"/><circle cx="-20" cy="-70" r="60" fill="#4f8d4b"/></g>'}
+ o+=tr(40,420,1.15)+tr(1370,400,1.2)+tr(250,500,.7)+tr(1180,510,.7);
+ document.getElementById('bld').innerHTML=o;
+})();
+
+/* teachers + testimonials */
+var T=[['Anita Deshpande','Mathematics',1,0,'#6b7bd6',1],['Rahul Naik','Science',0,1,'#f6b500',0],['Farida Shaikh','English',1,2,'#e8574a',1],['Suresh Hegde','Computer Science',0,3,'#3d8f6a',0],['Meera Joshi','Social Science',1,0,'#fff',1]];
+var tg=document.getElementById('tg');
+T.forEach(function(t,i){var d=document.createElement('div');d.className='tm';d.innerHTML='<div class="im" style="position:relative"><svg class="sc" style="position:absolute;inset:0" viewBox="0 0 300 400" preserveAspectRatio="xMidYMax slice"><rect width="300" height="400" fill="'+['#aab7ee','#f3d27a','#c3d0f6','#9fc4e8','#d4c9ef'][i]+'"/>'+person(150,430,3.1,SK[t[3]],HR[i%4],t[4],t[2],t[5])+'</svg></div><b>'+t[0]+'</b><small>'+t[1]+'</small>';tg.appendChild(d)});
+var Q=[['Our son became confident in English within one term. The teachers send updates on WhatsApp so we always know where he stands.','Sunita P.','Parent, Class 7',0,1],['Small classes make the difference. Every teacher knows my daughter by name and notices when she needs help.','Imran K.','Parent, Class 4',1,0],['The PUC faculty guided me through CET preparation with weekly tests. I got the engineering seat I wanted.','Akshay M.','Alumnus, batch of 2026',2,0]];
+var tt=document.getElementById('tt');
+Q.forEach(function(q){var d=document.createElement('div');d.className='q';d.innerHTML='<p>'+q[0]+'</p><div class="w"><div class="av"><svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#c9d2f7"/>'+person(50,110,1,SK[q[3]],HR[q[3]],'#1c1b7d',q[4])+'</svg></div><div><b>'+q[1]+'</b><small>'+q[2]+'</small></div></div>';tt.appendChild(d)});
+
+/* form + chatbot */
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();document.getElementById('ok').style.display='block';this.reset()});
+var cb=document.getElementById('cb'),chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),opts=document.getElementById('opts');
+var A={"Fee details":"Annual fee is ₹28,000 for Classes 1 to 5 and ₹34,000 for Classes 6 to 10. It can be paid in three instalments. Tell me the class and I will send the full fee sheet.","School timings":"Classes 1 to 5 run 8:30 am to 2:30 pm. Classes 6 to 10 run 8:30 am to 3:30 pm. PUC is 9 am to 4 pm.","How to apply":"Send an enquiry, visit the campus, meet the Principal, then confirm the seat with the first instalment. Shall I book a visit for you?","Speak to the office":"Please type your mobile number. The office will call you within one working day."};
+function add(t,u){var d=document.createElement('div');d.className='m'+(u?' u':'');d.textContent=t;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function menu(){opts.innerHTML='';Object.keys(A).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;b.onclick=function(){add(k,1);setTimeout(function(){add(A[k])},400)};opts.appendChild(b)})}
+cb.onclick=function(){var o=chat.classList.toggle('open');cb.setAttribute('aria-expanded',o);if(o&&!msgs.children.length){add('Namaskara. I am the school assistant. What would you like to know?');menu()}};
+</script>
+</body>
+</html>
